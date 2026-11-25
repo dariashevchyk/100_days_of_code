@@ -43,15 +43,48 @@ def compare(player_score, dealer_score):
     if player_score == dealer_score:
         return "draw"
     elif dealer_score == 0:
-        return "гравець програв"
+        return "player fails"
     elif player_score == 0:
-        return "гравець виграв"
+        return "player wins"
     elif player_score > 21:
-        return "гравець програв"
+        return "player fails"
     elif dealer_score > 21:
-        return "гравець виграв"
+        return "player wins"
     elif player_score > dealer_score:
-        return "гравець виграв"
+        return "player wins"
     else:
-        return "гравець програв"
+        return "player fails"
 
+def play_game():
+    player_hand = []
+    dealer_hand = []
+    for _ in range(2):
+        player_hand.append(random_card())
+        dealer_hand.append(random_card())
+    game_over = False
+    while not game_over:
+        player_score = sum_cards(player_hand)
+        dealer_score = sum_cards(dealer_hand)
+        print(player_hand, player_score, dealer_hand[0])
+        if player_score == 0 or dealer_score == 0 or player_score > 21:
+            game_over = True
+        else:
+            y_or_n = input("Do you want get a new card? If yes type 'y', if no - type 'n': ").lower()
+            if y_or_n == "y":
+                player_hand.append(random_card())
+            else:
+                game_over = True
+    while dealer_score != 0 and dealer_score < 17:
+        dealer_hand.append(random_card())
+        dealer_score = sum_cards(dealer_hand)
+    print(player_hand, player_score)
+    print(dealer_hand, dealer_score)
+    print(compare(player_score, dealer_score))
+game_continue = True
+while game_continue:
+    play_game()
+    y_n = input("Do you want to play again? If yes type 'y', if no - type 'n': ").lower()
+    if y_n != "y":
+        game_continue = False
+    else:
+        game_continue = True
